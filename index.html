@@ -1,0 +1,1288 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IL PERCORSO DELL'ARIA — Apruzzese · Maturità 2026</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,300&family=JetBrains+Mono:wght@400;600&display=swap');
+
+  :root {
+    --bg: #0a0d14;
+    --surface: #111520;
+    --surface2: #161b2a;
+    --border: rgba(255,255,255,0.07);
+    --text: #e8eaf0;
+    --muted: #6b7280;
+    --mec: #f59e0b;
+    --mec-dim: rgba(245,158,11,0.12);
+    --it: #ef4444;
+    --it-dim: rgba(239,68,68,0.12);
+    --en: #3b82f6;
+    --en-dim: rgba(59,130,246,0.12);
+    --str: #10b981;
+    --str-dim: rgba(16,185,129,0.12);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 0; opacity: 0.5;
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    padding: 4rem 2rem 3rem;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% -10%, rgba(42,159,214,0.18) 0%, transparent 70%),
+      radial-gradient(ellipse 60% 40% at 80% 110%, rgba(245,158,11,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(42,159,214,0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(42,159,214,0.05) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%);
+  }
+
+  .hero-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--str);
+    border: 1px solid var(--str);
+    padding: 0.3rem 0.9rem;
+    border-radius: 2px;
+    display: inline-block;
+    margin-bottom: 1.5rem;
+    position: relative; z-index: 2;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3.5rem, 11vw, 9rem);
+    line-height: 0.9;
+    letter-spacing: 0.02em;
+    color: #f0f6ff;
+    text-shadow: 0 0 60px rgba(42,159,214,0.3);
+    position: relative; z-index: 2;
+    animation: fadeUp 0.7s 0.1s ease both;
+  }
+
+  .hero h1 span { color: var(--mec); }
+
+  .hero-sub {
+    font-size: clamp(0.9rem, 2vw, 1.1rem);
+    color: var(--muted);
+    margin-top: 1.2rem;
+    max-width: 640px;
+    font-weight: 300;
+    position: relative; z-index: 2;
+    animation: fadeUp 0.7s 0.2s ease both;
+  }
+
+  /* STUDENT CARD */
+  .student-card {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 100px;
+    padding: 0.6rem 1.4rem 0.6rem 0.6rem;
+    margin-top: 1.8rem;
+    backdrop-filter: blur(8px);
+    position: relative; z-index: 2;
+    animation: fadeUp 0.7s 0.15s ease both;
+  }
+
+  .student-avatar {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #3b82f6, #10b981);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1rem;
+    letter-spacing: 0.05em;
+    color: #fff;
+    flex-shrink: 0;
+  }
+
+  .student-name {
+    font-size: 0.92rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+  }
+
+  .student-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.66rem;
+    color: var(--muted);
+    margin-top: 0.15rem;
+    display: flex; flex-wrap: wrap; gap: 0.3rem; align-items: center;
+  }
+
+  .student-badge {
+    background: linear-gradient(135deg, rgba(59,130,246,0.2), rgba(16,185,129,0.2));
+    border: 1px solid rgba(59,130,246,0.3);
+    border-radius: 4px;
+    padding: 0.1rem 0.4rem;
+    color: #7dd3fc;
+    font-weight: 600;
+  }
+
+  .student-sep { color: rgba(255,255,255,0.2); }
+
+  /* HERO TAGS */
+  .hero-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    justify-content: center;
+    margin: 1.5rem 0 1.2rem;
+    position: relative; z-index: 2;
+    animation: fadeUp 0.7s 0.35s ease both;
+  }
+
+  .hero-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    padding: 0.35rem 0.8rem;
+    border-radius: 100px;
+    border: 1px solid;
+    background: rgba(255,255,255,0.03);
+    transition: background 0.2s;
+  }
+
+  .hero-tag:hover { background: rgba(255,255,255,0.07); }
+
+  .instruction {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    position: relative; z-index: 2;
+    animation: fadeUp 0.7s 0.4s ease both;
+  }
+
+  .scroll-hint {
+    position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 0.4rem;
+    color: var(--muted);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase;
+    z-index: 2;
+    animation: fadeUp 0.6s 1.2s ease both;
+  }
+
+  .scroll-arrow {
+    width: 1px; height: 40px;
+    background: linear-gradient(var(--str), transparent);
+    animation: scrollPulse 1.8s infinite;
+  }
+
+  /* ─── ECS FLOW SECTION ─── */
+  .flow-section {
+    padding: 5rem 1.5rem;
+    background: linear-gradient(180deg, var(--bg) 0%, var(--surface) 50%, var(--bg) 100%);
+    position: relative; z-index: 1;
+  }
+
+  .flow-inner { max-width: 1100px; margin: 0 auto; }
+
+  .section-overline {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--str); margin-bottom: 0.6rem;
+  }
+
+  .section-heading {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    color: #f0f6ff; line-height: 1; margin-bottom: 2rem;
+  }
+
+  .flow-svg-wrap {
+    margin-top: 1.5rem; overflow-x: auto;
+    border: 1px solid var(--border); border-radius: 12px;
+    background: var(--surface2); padding: 1.5rem;
+  }
+
+  .flow-caption {
+    text-align: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem; color: var(--muted);
+    margin-top: 0.8rem; letter-spacing: 0.08em;
+  }
+
+  /* ─── CARDS GRID ─── */
+  .cards-section {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 5rem 1.5rem;
+    position: relative; z-index: 1;
+  }
+
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+  }
+
+  @media (max-width: 600px) { .cards-grid { grid-template-columns: 1fr; } }
+
+  .card {
+    position: relative;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2rem;
+    cursor: pointer;
+    transition: transform 0.35s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.35s ease, border-color 0.35s ease;
+    overflow: hidden;
+    opacity: 0; transform: translateY(28px);
+    transition: opacity 0.5s, transform 0.5s, box-shadow 0.3s, border-color 0.3s;
+  }
+
+  .card.visible {
+    opacity: 1; transform: translateY(0);
+  }
+
+  .card::before {
+    content: ''; position: absolute; inset: 0;
+    opacity: 0; transition: opacity 0.35s ease; border-radius: 16px;
+  }
+
+  /* top accent bar */
+  .card::after {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    transform: scaleX(0); transform-origin: left; transition: transform 0.35s;
+  }
+
+  .card:hover::after { transform: scaleX(1); }
+
+  .card[data-subject="mec"]::before { background: var(--mec-dim); }
+  .card[data-subject="it"]::before  { background: var(--it-dim); }
+  .card[data-subject="en"]::before  { background: var(--en-dim); }
+  .card[data-subject="str"]::before { background: var(--str-dim); }
+  .card[data-subject="mec"]::after  { background: var(--mec); }
+  .card[data-subject="it"]::after   { background: var(--it); }
+  .card[data-subject="en"]::after   { background: var(--en); }
+  .card[data-subject="str"]::after  { background: var(--str); }
+
+  .card:hover::before { opacity: 1; }
+
+  .card[data-subject="mec"]:hover { border-color: rgba(245,158,11,0.4); box-shadow: 0 20px 60px rgba(245,158,11,0.1); transform: translateY(-6px) scale(1.01); }
+  .card[data-subject="it"]:hover  { border-color: rgba(239,68,68,0.4);  box-shadow: 0 20px 60px rgba(239,68,68,0.1);  transform: translateY(-6px) scale(1.01); }
+  .card[data-subject="en"]:hover  { border-color: rgba(59,130,246,0.4); box-shadow: 0 20px 60px rgba(59,130,246,0.1); transform: translateY(-6px) scale(1.01); }
+  .card[data-subject="str"]:hover { border-color: rgba(16,185,129,0.4); box-shadow: 0 20px 60px rgba(16,185,129,0.1); transform: translateY(-6px) scale(1.01); }
+
+  .card-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 4rem; line-height: 1;
+    opacity: 0.06; position: absolute;
+    top: 1rem; right: 1.4rem;
+    pointer-events: none;
+  }
+
+  .card-icon { font-size: 2.2rem; margin-bottom: 1rem; display: block; }
+
+  .card-badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase;
+    padding: 0.3rem 0.7rem; border-radius: 100px;
+    display: inline-block; margin-bottom: 0.8rem; font-weight: 600;
+  }
+
+  .card[data-subject="mec"] .card-badge { background: var(--mec-dim); color: var(--mec); border: 1px solid rgba(245,158,11,0.3); }
+  .card[data-subject="it"]  .card-badge { background: var(--it-dim);  color: var(--it);  border: 1px solid rgba(239,68,68,0.3); }
+  .card[data-subject="en"]  .card-badge { background: var(--en-dim);  color: var(--en);  border: 1px solid rgba(59,130,246,0.3); }
+  .card[data-subject="str"] .card-badge { background: var(--str-dim); color: var(--str); border: 1px solid rgba(16,185,129,0.3); }
+
+  .card h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.2rem; letter-spacing: 0.03em; line-height: 1; margin-bottom: 0.5rem;
+  }
+
+  .card p { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
+
+  .card-footer-row {
+    display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1rem;
+  }
+
+  .card-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.62rem; color: var(--muted);
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    border-radius: 4px; padding: 0.15rem 0.5rem;
+  }
+
+  .card-arrow {
+    position: absolute; bottom: 1.5rem; right: 1.5rem;
+    font-size: 1.2rem; color: var(--muted);
+    transition: transform 0.3s ease, color 0.3s ease;
+  }
+
+  .card:hover .card-arrow { transform: translate(3px,-3px); }
+  .card[data-subject="mec"]:hover .card-arrow { color: var(--mec); }
+  .card[data-subject="it"]:hover  .card-arrow { color: var(--it); }
+  .card[data-subject="en"]:hover  .card-arrow { color: var(--en); }
+  .card[data-subject="str"]:hover .card-arrow { color: var(--str); }
+
+  /* ─── QUOTE BANNER ─── */
+  .quote-banner {
+    padding: 4rem 1.5rem;
+    text-align: center;
+    background: linear-gradient(180deg, var(--bg) 0%, var(--surface) 50%, var(--bg) 100%);
+    position: relative; z-index: 1;
+  }
+
+  .quote-text {
+    max-width: 780px; margin: 0 auto;
+    font-size: clamp(1rem, 2.2vw, 1.3rem);
+    font-style: italic; color: var(--text); line-height: 1.7;
+  }
+
+  .quote-attr {
+    margin-top: 1.2rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--str);
+  }
+
+  /* ─── DIVIDER ─── */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border), transparent);
+    max-width: 800px; margin: 0 auto;
+  }
+
+  /* ─── GLOSSARY ─── */
+  .glossary-section {
+    max-width: 1100px; margin: 0 auto;
+    padding: 5rem 1.5rem;
+    position: relative; z-index: 1;
+  }
+
+  .gloss-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 0.85rem; margin-top: 2rem;
+  }
+
+  .gloss-item {
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 8px; padding: 0.9rem 1.1rem;
+    transition: border-color 0.2s;
+  }
+
+  .gloss-item:hover { border-color: var(--str); }
+
+  .gloss-term {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.88rem; font-weight: 600;
+    color: var(--str); letter-spacing: 0.05em; margin-bottom: 0.25rem;
+  }
+
+  .gloss-def { font-size: 0.8rem; color: var(--muted); line-height: 1.5; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    text-align: center;
+    padding: 3rem 1.5rem 4rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--muted); border-top: 1px solid var(--border);
+    position: relative; z-index: 1;
+  }
+
+  footer span { color: var(--str); }
+  footer p + p { margin-top: 0.4rem; }
+
+  /* ─── MODAL ─── */
+  .modal-overlay {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.85);
+    backdrop-filter: blur(12px);
+    z-index: 1000;
+    display: flex; align-items: flex-start; justify-content: center;
+    padding: 1.5rem; overflow-y: auto;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.3s ease;
+  }
+
+  .modal-overlay.active { opacity: 1; pointer-events: all; }
+
+  .modal {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    max-width: 820px; width: 100%;
+    margin: auto; padding: 2.5rem;
+    position: relative;
+    transform: translateY(30px) scale(0.97);
+    transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1);
+    z-index: 1001;
+  }
+
+  .modal-overlay.active .modal { transform: translateY(0) scale(1); }
+
+  .modal-close {
+    position: absolute; top: 1.2rem; right: 1.2rem;
+    background: var(--surface2); border: 1px solid var(--border);
+    color: var(--muted); width: 36px; height: 36px;
+    border-radius: 50%; cursor: pointer; font-size: 1rem;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.2s, color 0.2s;
+  }
+
+  .modal-close:hover { background: rgba(255,255,255,0.1); color: #fff; }
+
+  /* Modal sections */
+  .modal-header {
+    display: flex; align-items: center; gap: 1rem;
+    margin-bottom: 2rem; padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .modal-icon { font-size: 2.5rem; }
+  .modal-title { font-family: 'Bebas Neue', sans-serif; font-size: 2.8rem; letter-spacing: 0.03em; line-height: 1; }
+  .modal-subtitle { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; letter-spacing: 0.15em; color: var(--muted); text-transform: uppercase; margin-top: 0.2rem; }
+
+  .section { margin-bottom: 2.2rem; }
+
+  .section-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 0.8rem;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+
+  .section-title::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+  .section h3 { font-size: 1.15rem; font-weight: 600; margin-bottom: 0.6rem; }
+  .section p, .section li { font-size: 0.88rem; line-height: 1.75; color: #b0b8c8; }
+  .section ul, .section ol { padding-left: 1.4rem; margin-top: 0.5rem; }
+  .section li { margin-bottom: 0.3rem; }
+
+  .formula-box {
+    background: var(--surface2); border: 1px solid var(--border);
+    border-left: 3px solid var(--mec);
+    border-radius: 8px; padding: 1.2rem 1.5rem;
+    margin: 1rem 0; font-family: 'JetBrains Mono', monospace;
+    font-size: 0.92rem; color: var(--mec); text-align: center;
+    overflow-x: auto;
+  }
+
+  .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 0.8rem; margin: 1rem 0; }
+
+  .info-chip {
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 8px; padding: 0.8rem; text-align: center;
+  }
+
+  .info-chip .val { font-family: 'Bebas Neue', sans-serif; font-size: 1.4rem; letter-spacing: 0.05em; display: block; }
+  .info-chip .lbl { font-size: 0.68rem; color: var(--muted); font-family: 'JetBrains Mono', monospace; letter-spacing: 0.08em; line-height: 1.4; }
+
+  .quote-block {
+    border-left: 3px solid var(--it); padding: 0.8rem 1.2rem;
+    margin: 1rem 0; background: var(--it-dim);
+    border-radius: 0 8px 8px 0; font-style: italic;
+    font-size: 0.88rem; color: #c8c8d8;
+  }
+
+  .quote-block cite { display: block; margin-top: 0.4rem; font-style: normal; font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; letter-spacing: 0.1em; color: var(--it); }
+
+  .vocab-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin: 1rem 0; }
+  @media (max-width: 500px) { .vocab-grid { grid-template-columns: 1fr; } }
+
+  .vocab-item { background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 0.7rem 0.9rem; }
+  .vocab-item .term { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; font-weight: 600; color: var(--en); margin-bottom: 0.2rem; }
+  .vocab-item .def { font-size: 0.78rem; color: var(--muted); line-height: 1.5; }
+
+  .svg-container { background: var(--surface2); border: 1px solid var(--border); border-radius: 12px; padding: 1rem; margin: 1rem 0; overflow: hidden; }
+  .svg-container svg { width: 100%; height: auto; display: block; }
+
+  .step-flow { display: flex; flex-direction: column; gap: 0; margin: 1rem 0; }
+
+  .step-item { display: flex; gap: 1rem; position: relative; }
+  .step-item:not(:last-child)::after { content: ''; position: absolute; left: 16px; top: 36px; width: 1px; bottom: 0; background: var(--border); }
+
+  .step-num { width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; font-weight: 600; flex-shrink: 0; position: relative; z-index: 1; }
+
+  .step-body { padding: 0.2rem 0 1.5rem; flex: 1; }
+  .step-body h4 { font-size: 0.88rem; font-weight: 600; margin-bottom: 0.3rem; }
+  .step-body p { font-size: 0.82rem; color: var(--muted); line-height: 1.6; }
+
+  .comparison-table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.82rem; }
+  .comparison-table th { background: var(--surface2); padding: 0.6rem 0.8rem; text-align: left; font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; letter-spacing: 0.1em; color: var(--muted); text-transform: uppercase; border: 1px solid var(--border); }
+  .comparison-table td { padding: 0.6rem 0.8rem; border: 1px solid var(--border); color: #b0b8c8; vertical-align: top; }
+  .comparison-table tr:nth-child(even) td { background: rgba(255,255,255,0.02); }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes scrollPulse { 0%,100%{opacity:.3}50%{opacity:1} }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 768px) {
+    .cards-grid { grid-template-columns: 1fr 1fr; }
+    .modal { padding: 1.5rem; }
+    .modal-title { font-size: 2rem; }
+  }
+
+  @media (max-width: 500px) {
+    .cards-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════ HERO ══════════ -->
+<header class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+
+  <div class="hero-label">Esame di Maturità · Costruzioni del Mezzo Aereo</div>
+
+  <h1>IL PERCORSO<br><span>DELL'ARIA</span></h1>
+
+  <p class="hero-sub">L'Environmental Control System, la termodinamica dei cicli frigoriferi, D'Annunzio e la macchina, la nomenclatura tecnica aeronautica inglese.</p>
+
+  <div class="hero-tags" style="margin-top:1.2rem;">
+    <span class="hero-tag" style="border-color:rgba(245,158,11,0.4);color:var(--mec)">⚙ Meccanica &amp; Macchine</span>
+    <span class="hero-tag" style="border-color:rgba(16,185,129,0.4);color:var(--str)">🔧 Strutture &amp; Impianti ECS</span>
+    <span class="hero-tag" style="border-color:rgba(239,68,68,0.4);color:var(--it)">✒ Italiano · D'Annunzio</span>
+    <span class="hero-tag" style="border-color:rgba(59,130,246,0.4);color:var(--en)">🌐 English Technical</span>
+  </div>
+
+  <div class="student-card">
+    <div class="student-avatar">VNA</div>
+    <div>
+      <div class="student-name">Valentino Nour Apruzzese</div>
+      <div class="student-meta">
+        <span class="student-badge">5 ACA</span>
+        <span class="student-sep">·</span>
+        <span>ITIS E. Majorana, Cassino</span>
+        <span class="student-sep">·</span>
+        <span>A.S. 2025/2026 — Esame di maturità</span>
+      </div>
+    </div>
+  </div>
+
+  <p class="instruction" style="margin-top:2rem;">[ seleziona una materia per approfondire ]</p>
+
+  <div class="scroll-hint">
+    <span>Scorri</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</header>
+
+<!-- ══════════ ECS FLOW DIAGRAM ══════════ -->
+<div class="flow-section">
+  <div class="flow-inner">
+    <div class="section-overline">Impianto ECS · ATA 21</div>
+    <div class="section-heading">Il Percorso dell'Aria nel Sistema</div>
+    <div class="flow-svg-wrap">
+      <svg viewBox="0 0 900 220" xmlns="http://www.w3.org/2000/svg" style="width:100%;min-width:540px;font-family:'DM Sans',sans-serif">
+        <defs>
+          <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+            <path d="M0,0 L6,3 L0,6 Z" fill="#2a9fd6"/>
+          </marker>
+          <marker id="arrG" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+            <path d="M0,0 L6,3 L0,6 Z" fill="#10b981"/>
+          </marker>
+          <marker id="arrO" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+            <path d="M0,0 L6,3 L0,6 Z" fill="#e85d26"/>
+          </marker>
+          <filter id="glow">
+            <feGaussianBlur stdDeviation="3" result="blur"/>
+            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+
+        <!-- Arrows -->
+        <path d="M130,110 L220,110" stroke="#e85d26" stroke-width="4" fill="none" marker-end="url(#arrO)"/>
+        <path d="M305,110 L395,110" stroke="#e85d26" stroke-width="4" fill="none" marker-end="url(#arr)"/>
+        <path d="M480,110 L570,110" stroke="#2a9fd6" stroke-width="4" fill="none" marker-end="url(#arr)"/>
+        <path d="M655,110 L745,110" stroke="#2a9fd6" stroke-width="4" fill="none" marker-end="url(#arr)"/>
+        <!-- Outflow back arrow -->
+        <path d="M830,110 L870,110 L870,150 L500,150 L500,190" stroke="#40c080" stroke-width="3" fill="none" stroke-dasharray="6 3" marker-end="url(#arrG)"/>
+        <!-- Ram Air dashed -->
+        <path d="M260,30 L260,95" stroke="#aac8e0" stroke-width="2" stroke-dasharray="4 2" opacity="0.5"/>
+        <path d="M440,30 L440,95" stroke="#aac8e0" stroke-width="2" stroke-dasharray="4 2" opacity="0.5"/>
+
+        <!-- MOTORE -->
+        <rect x="20" y="70" width="110" height="80" rx="6" fill="#0f1825" stroke="#e85d26" stroke-width="1.5"/>
+        <text x="75" y="102" text-anchor="middle" fill="#e85d26" font-size="11" font-family="JetBrains Mono" letter-spacing="1">MOTORE</text>
+        <text x="75" y="117" text-anchor="middle" fill="#6a8aaa" font-size="9">Bleed Air</text>
+        <text x="75" y="131" text-anchor="middle" fill="#e85d26" font-size="10">&gt;300 °C</text>
+
+        <!-- PRE-COOLER / PHX -->
+        <rect x="220" y="75" width="85" height="70" rx="6" fill="#0f1825" stroke="#2a9fd6" stroke-width="1.5"/>
+        <text x="262" y="106" text-anchor="middle" fill="#2a9fd6" font-size="10" font-family="JetBrains Mono" letter-spacing="1">PRE-COOLER</text>
+        <text x="262" y="120" text-anchor="middle" fill="#6a8aaa" font-size="8">Primary HX</text>
+        <text x="262" y="50" text-anchor="middle" fill="#aac8e0" font-size="8" opacity="0.6">↓ Ram Air</text>
+
+        <!-- ACM Bootstrap -->
+        <rect x="395" y="60" width="85" height="95" rx="6" fill="#0f1825" stroke="#2a9fd6" stroke-width="2" filter="url(#glow)"/>
+        <text x="437" y="96" text-anchor="middle" fill="#2a9fd6" font-size="11" font-family="JetBrains Mono" letter-spacing="1">ACM</text>
+        <text x="437" y="110" text-anchor="middle" fill="#6a8aaa" font-size="8">Bootstrap</text>
+        <text x="437" y="124" text-anchor="middle" fill="#40c080" font-size="8">Ciclo Joule ↺</text>
+        <text x="437" y="45" text-anchor="middle" fill="#aac8e0" font-size="8" opacity="0.6">↓ Intercooler</text>
+
+        <!-- WATER SEP -->
+        <rect x="570" y="78" width="85" height="65" rx="6" fill="#0f1825" stroke="#2a9fd6" stroke-width="1.5"/>
+        <text x="612" y="108" text-anchor="middle" fill="#2a9fd6" font-size="9" font-family="JetBrains Mono" letter-spacing="1">WATER SEP</text>
+        <text x="612" y="122" text-anchor="middle" fill="#6a8aaa" font-size="8">Humidity −</text>
+
+        <!-- MIXING UNIT -->
+        <rect x="745" y="75" width="85" height="70" rx="6" fill="#0f1825" stroke="#40c080" stroke-width="1.5"/>
+        <text x="787" y="105" text-anchor="middle" fill="#40c080" font-size="10" font-family="JetBrains Mono" letter-spacing="1">MIXING</text>
+        <text x="787" y="120" text-anchor="middle" fill="#40c080" font-size="10" font-family="JetBrains Mono">UNIT</text>
+
+        <!-- CABINA -->
+        <rect x="455" y="175" width="90" height="40" rx="6" fill="#0f1825" stroke="#40c080" stroke-width="1.5"/>
+        <text x="500" y="199" text-anchor="middle" fill="#40c080" font-size="10" font-family="JetBrains Mono" letter-spacing="1">CABINA</text>
+
+        <!-- Outflow Valve label -->
+        <path d="M455,195 L400,195 L400,215 L380,215" stroke="#f0c040" stroke-width="2" fill="none" stroke-dasharray="5 3"/>
+        <text x="350" y="213" text-anchor="end" fill="#f0c040" font-size="8">Outflow Valve</text>
+
+        <!-- Temperature labels -->
+        <text x="165" y="105" text-anchor="middle" fill="#e85d26" font-size="9">~250°C</text>
+        <text x="358" y="105" text-anchor="middle" fill="#2a9fd6" font-size="9">~60°C</text>
+        <text x="530" y="105" text-anchor="middle" fill="#2a9fd6" font-size="9">~−30°C</text>
+        <text x="710" y="105" text-anchor="middle" fill="#40c080" font-size="9">~18°C</text>
+      </svg>
+    </div>
+    <p class="flow-caption">Ciclo Bootstrap aperto: Bleed Air dal compressore → PHX → ACM (Bootstrap) → Water Separator → Mixing Unit → Cabina → Outflow Valve.</p>
+  </div>
+</div>
+
+<!-- ══════════ 4 CARDS ══════════ -->
+<section class="cards-section">
+  <div class="section-overline">Argomenti dell'Esame di Stato 2026</div>
+  <div class="section-heading">Le Quattro Materie</div>
+  <div class="cards-grid" id="cardsGrid">
+
+    <!-- MECCANICA -->
+    <div class="card" data-subject="mec" onclick="openModal('mec')">
+      <div class="card-num">01</div>
+      <span class="card-icon">⚙️</span>
+      <span class="card-badge">Meccanica &amp; Macchine</span>
+      <h2>Cicli Termodi­namici</h2>
+      <p>Ciclo Brayton-Joule, Ciclo Bootstrap inverso nell'ECS, principi termodinamici applicati ai sistemi aeronautici.</p>
+      <div class="card-footer-row">
+        <span class="card-tag">termodinamica</span>
+        <span class="card-tag">ECS</span>
+        <span class="card-tag">bootstrap</span>
+      </div>
+      <span class="card-arrow">↗</span>
+    </div>
+
+    <!-- STRUTTURA -->
+    <div class="card" data-subject="str" onclick="openModal('str')">
+      <div class="card-num">02</div>
+      <span class="card-icon">🔧</span>
+      <span class="card-badge">Struttura del Mezzo Aereo</span>
+      <h2>ECS — ATA 21</h2>
+      <p>Environmental Control System: pressurizzazione, condizionamento, workflow dell'aria, sicurezza in quota.</p>
+      <div class="card-footer-row">
+        <span class="card-tag">pressurizzazione</span>
+        <span class="card-tag">ATA 21</span>
+        <span class="card-tag">quota cabina</span>
+      </div>
+      <span class="card-arrow">↗</span>
+    </div>
+
+    <!-- ITALIANO -->
+    <div class="card" data-subject="it" onclick="openModal('it')">
+      <div class="card-num">03</div>
+      <span class="card-icon">✒️</span>
+      <span class="card-badge">Italiano</span>
+      <h2>D'Annunzio &amp; il Volo</h2>
+      <p>Il Superuomo nel cielo: Gabriele D'Annunzio, il Futurismo e la macchina come estensione dello spirito.</p>
+      <div class="card-footer-row">
+        <span class="card-tag">superuomo</span>
+        <span class="card-tag">futurismo</span>
+        <span class="card-tag">Vienna 1918</span>
+      </div>
+      <span class="card-arrow">↗</span>
+    </div>
+
+    <!-- INGLESE -->
+    <div class="card" data-subject="en" onclick="openModal('en')">
+      <div class="card-num">04</div>
+      <span class="card-icon">🌐</span>
+      <span class="card-badge">Inglese Tecnico</span>
+      <h2>Flight Systems</h2>
+      <p>Technical vocabulary for ECS, principles of flight, safety systems and the aviation environment in English.</p>
+      <div class="card-footer-row">
+        <span class="card-tag">bleed air</span>
+        <span class="card-tag">hypoxia</span>
+        <span class="card-tag">four forces</span>
+      </div>
+      <span class="card-arrow">↗</span>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════ QUOTE BANNER ══════════ -->
+<div class="quote-banner">
+  <p class="quote-text">"L'ECS è la tecnologia <em>invisibile</em> che rende possibile l'eroismo del volo: crea artificialmente la vita a 10.000 metri di quota, permettendo al pilota di trasformare la macchina in un'estensione del proprio spirito."</p>
+  <div class="quote-attr">Tesi Multidisciplinare · Maturità 2026</div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ══════════ GLOSSARY ══════════ -->
+<section class="glossary-section">
+  <div class="section-overline">Technical English &amp; Italiano Tecnico</div>
+  <div class="section-heading">Glossario Essenziale</div>
+  <div class="gloss-grid">
+    <div class="gloss-item"><div class="gloss-term">Bleed Air</div><div class="gloss-def">Aria spillata ad alta T e P dal compressore del motore. Fonte primaria dell'ECS.</div></div>
+    <div class="gloss-item"><div class="gloss-term">ACM — Air Cycle Machine</div><div class="gloss-def">Turbomacchina che realizza il ciclo frigorifero ad aria (Bootstrap). Sull'A320: ventola–compressore–turbina sullo stesso albero.</div></div>
+    <div class="gloss-item"><div class="gloss-term">Pack</div><div class="gloss-def">Unità di condizionamento (Bleed Air + HX + ACM). Sull'A320 ce ne sono 2 (PACK 1 e PACK 2).</div></div>
+    <div class="gloss-item"><div class="gloss-term">Outflow Valve</div><div class="gloss-def">Valvola di efflusso che regola la pressurizzazione scaricando aria all'esterno della fusoliera.</div></div>
+    <div class="gloss-item"><div class="gloss-term">Cabin Altitude</div><div class="gloss-def">Quota equivalente dell'aria in cabina (max 8.000 ft / 2.440 m per velivoli passeggeri commerciali).</div></div>
+    <div class="gloss-item"><div class="gloss-term">Hypoxia / Ipossia</div><div class="gloss-def">Carenza di ossigeno nei tessuti per bassa pressione parziale O₂. Grave oltre i 6.500 m senza ECS.</div></div>
+    <div class="gloss-item"><div class="gloss-term">Differential Pressure</div><div class="gloss-def">ΔP tra cabina e atmosfera esterna. Valore standard: 7,46 psi per aerei di linea.</div></div>
+    <div class="gloss-item"><div class="gloss-term">Water Separator</div><div class="gloss-def">Componente che separa l'umidità condensata dall'aria fredda prima dell'immissione in cabina.</div></div>
+    <div class="gloss-item"><div class="gloss-term">Ciclo Joule Inverso</div><div class="gloss-def">Ciclo frigorifero ad aria: compressione adiabatica → raffreddamento isobaro → espansione adiabatica → assorbimento isobaro.</div></div>
+    <div class="gloss-item"><div class="gloss-term">Bootstrap</div><div class="gloss-def">Variante del ciclo Joule con compressore secondario mosso dalla turbina di espansione per maggiore efficienza.</div></div>
+    <div class="gloss-item"><div class="gloss-term">Ram Air</div><div class="gloss-def">Aria dinamica di presa esterna, utilizzata per raffreddare gli scambiatori di calore del Pack.</div></div>
+    <div class="gloss-item"><div class="gloss-term">Heat Exchanger / Scambiatore</div><div class="gloss-def">Dispositivo che trasferisce calore tra due fluidi senza miscelarli. PHX (primario) e SHX (secondario) nell'ECS.</div></div>
+    <div class="gloss-item"><div class="gloss-term">Flow Control Valve (FCV)</div><div class="gloss-def">Valvola che regola e intercetta la Bleed Air verso il Pack. Si chiude automaticamente in caso di surriscaldamento.</div></div>
+    <div class="gloss-item"><div class="gloss-term">HEPA Filter</div><div class="gloss-def">High-Efficiency Particulate Air: filtro sull'aria ricircolata che elimina il 99,97% di particolato ≥0,3 µm.</div></div>
+    <div class="gloss-item"><div class="gloss-term">Mixing Unit</div><div class="gloss-def">Zona dove l'aria fresca condizionata si mescola con l'aria ricircolata (filtrata HEPA) prima della distribuzione.</div></div>
+    <div class="gloss-item"><div class="gloss-term">Ebullismo</div><div class="gloss-def">Ebollizione dei liquidi corporei per pressione molto bassa (&gt;19.000 m / P &lt; 1/3 P₀). Mortale senza pressurizzazione.</div></div>
+  </div>
+</section>
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer>
+  <p>Infografica Interattiva · <span>Costruzioni del Mezzo Aereo</span> · Esame di Stato 2026</p>
+  <p>Materie: <span>Meccanica &amp; Macchine</span> · <span>Impianti ECS ATA 21</span> · <span>Italiano</span> · <span>English Technical</span></p>
+</footer>
+
+<!-- ══════════ MODAL OVERLAY ══════════ -->
+<div class="modal-overlay" id="modalOverlay" onclick="handleOverlayClick(event)">
+  <div class="modal" id="modalContent">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+/* ─── SCROLL REVEAL ─── */
+const cards = document.querySelectorAll('.card');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const allCards = [...document.querySelectorAll('.card')];
+      allCards.forEach((c, i) => setTimeout(() => c.classList.add('visible'), i * 120));
+      observer.disconnect();
+    }
+  });
+}, { threshold: 0.1 });
+observer.observe(document.getElementById('cardsGrid'));
+
+/* ─── MODAL ─── */
+function openModal(subject) {
+  const overlay = document.getElementById('modalOverlay');
+  const body = document.getElementById('modalBody');
+  body.innerHTML = getContent(subject);
+  overlay.classList.add('active');
+  document.body.style.overflow = 'hidden';
+  setTimeout(() => { overlay.scrollTop = 0; }, 50);
+}
+
+function closeModal() {
+  document.getElementById('modalOverlay').classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+function handleOverlayClick(e) {
+  if (e.target === document.getElementById('modalOverlay')) closeModal();
+}
+
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+/* ─── CONTENT ─── */
+function getContent(subject) {
+  const contents = {
+
+/* ══════ MECCANICA ══════ */
+mec: `
+<div class="modal-header">
+  <span class="modal-icon">⚙️</span>
+  <div>
+    <div class="modal-title" style="color:var(--mec)">Cicli Termodinamici</div>
+    <div class="modal-subtitle">Meccanica, Macchine e Sistemi Propulsivi</div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-title">Principi fondamentali</div>
+  <h3>I Principi della Termodinamica</h3>
+  <p>La termodinamica studia le trasformazioni di energia. Due principi regolano tutti i cicli aeronautici:</p>
+  <ul>
+    <li><strong>1° Principio (Conservazione dell'Energia):</strong> la variazione di energia interna è pari al calore scambiato meno il lavoro compiuto.</li>
+    <li><strong>2° Principio (Entropia):</strong> in un sistema isolato l'entropia tende ad aumentare; tutte le trasformazioni reali sono irreversibili.</li>
+  </ul>
+  <div class="formula-box">ΔU = Q − L &nbsp;|&nbsp; η = 1 − |Q_i| / Q_s</div>
+  <div class="info-grid">
+    <div class="info-chip"><span class="val" style="color:var(--mec)">T = cost</span><span class="lbl">ISOTERMA<br>ΔU=0 → Q=L</span></div>
+    <div class="info-chip"><span class="val" style="color:var(--en)">V = cost</span><span class="lbl">ISOCORA<br>L=0 → Q=ΔU</span></div>
+    <div class="info-chip"><span class="val" style="color:var(--str)">P = cost</span><span class="lbl">ISOBARA<br>Q=mc_p·ΔT</span></div>
+    <div class="info-chip"><span class="val" style="color:var(--it)">Q = 0</span><span class="lbl">ADIABATICA<br>ΔU=−L</span></div>
+  </div>
+  <div class="formula-box">Adiabatica: PV^k = cost &nbsp;|&nbsp; T₂/T₁ = (P₂/P₁)^((k−1)/k)</div>
+</div>
+
+<div class="section">
+  <div class="section-title">Ciclo Brayton-Joule (motore diretto)</div>
+  <h3>Il Ciclo del Turboreattore</h3>
+  <p>Il ciclo Brayton è il ciclo termodinamico dei motori a gas e dei turboreattori — 4 trasformazioni:</p>
+  <div class="step-flow">
+    <div class="step-item">
+      <div class="step-num" style="background:var(--mec-dim);color:var(--mec);border:1px solid rgba(245,158,11,0.3)">1→2</div>
+      <div class="step-body"><h4>Compressione adiabatica</h4><p>L'aria viene compressa: aumentano P e T, diminuisce V. Si spende lavoro di compressione L_c.</p></div>
+    </div>
+    <div class="step-item">
+      <div class="step-num" style="background:var(--it-dim);color:var(--it);border:1px solid rgba(239,68,68,0.3)">2→3</div>
+      <div class="step-body"><h4>Riscaldamento isobaro (combustione)</h4><p>Il calore q_s viene somministrato a pressione costante. Aumentano T e V del gas.</p></div>
+    </div>
+    <div class="step-item">
+      <div class="step-num" style="background:var(--str-dim);color:var(--str);border:1px solid rgba(16,185,129,0.3)">3→4</div>
+      <div class="step-body"><h4>Espansione adiabatica (turbina)</h4><p>Il gas espande in turbina. Diminuiscono P e T, aumenta V. Si ricava il lavoro utile L_t. Lavoro netto: L = L_t − L_c.</p></div>
+    </div>
+    <div class="step-item">
+      <div class="step-num" style="background:var(--en-dim);color:var(--en);border:1px solid rgba(59,130,246,0.3)">4→1</div>
+      <div class="step-body"><h4>Raffreddamento isobaro (scarico)</h4><p>Il gas cede calore q_i a pressione costante e torna alle condizioni iniziali.</p></div>
+    </div>
+  </div>
+
+  <div class="svg-container">
+    <svg viewBox="0 0 480 260" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="ax" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+          <path d="M0,0 L6,3 L0,6 Z" fill="#6b7280"/>
+        </marker>
+      </defs>
+      <line x1="50" y1="230" x2="450" y2="230" stroke="#6b7280" stroke-width="1.5" marker-end="url(#ax)"/>
+      <line x1="50" y1="230" x2="50" y2="20" stroke="#6b7280" stroke-width="1.5" marker-end="url(#ax)"/>
+      <text x="455" y="234" fill="#6b7280" font-size="12" font-family="JetBrains Mono">v</text>
+      <text x="35" y="18" fill="#6b7280" font-size="12" font-family="JetBrains Mono">p</text>
+      <!-- Cycle fill -->
+      <path d="M 370 215 Q 240 170 100 55 L 210 55 Q 300 115 370 215 Z" fill="rgba(245,158,11,0.07)" stroke="none"/>
+      <!-- 1→2 compression -->
+      <path d="M 370 215 Q 240 170 100 55" fill="none" stroke="#f59e0b" stroke-width="2.5"/>
+      <text x="220" y="150" fill="#f59e0b" font-size="10" transform="rotate(-30,220,150)">1→2 compressione</text>
+      <!-- 2→3 isobar heat in -->
+      <path d="M 100 55 L 210 55" fill="none" stroke="#ef4444" stroke-width="2.5"/>
+      <text x="145" y="45" fill="#ef4444" font-size="10" text-anchor="middle">2→3 isobara (q_s)</text>
+      <!-- 3→4 expansion -->
+      <path d="M 210 55 Q 300 115 370 215" fill="none" stroke="#10b981" stroke-width="2.5"/>
+      <text x="305" y="150" fill="#10b981" font-size="10" transform="rotate(30,305,150)">3→4 espansione</text>
+      <!-- 4→1 isobar heat out -->
+      <line x1="370" y1="215" x2="370" y2="215" stroke="#3b82f6" stroke-width="2.5"/>
+      <text x="390" y="215" fill="#3b82f6" font-size="10">4→1</text>
+      <!-- Points -->
+      <circle cx="370" cy="215" r="5" fill="#f59e0b"/>
+      <text x="378" y="220" fill="#e8eaf0" font-size="11" font-family="JetBrains Mono">1</text>
+      <circle cx="100" cy="55" r="5" fill="#f59e0b"/>
+      <text x="82" y="52" fill="#e8eaf0" font-size="11" font-family="JetBrains Mono">2</text>
+      <circle cx="210" cy="55" r="5" fill="#ef4444"/>
+      <text x="215" y="47" fill="#e8eaf0" font-size="11" font-family="JetBrains Mono">3</text>
+      <!-- P labels -->
+      <line x1="45" y1="55" x2="55" y2="55" stroke="#6b7280" stroke-width="1"/>
+      <text x="28" y="59" fill="#6b7280" font-size="10" font-family="JetBrains Mono">p₂</text>
+      <line x1="45" y1="215" x2="55" y2="215" stroke="#6b7280" stroke-width="1"/>
+      <text x="28" y="219" fill="#6b7280" font-size="10" font-family="JetBrains Mono">p₁</text>
+      <text x="220" y="145" fill="rgba(245,158,11,0.5)" font-size="11" font-style="italic">L = L_t − L_c</text>
+      <text x="240" y="248" text-anchor="middle" fill="#6b7280" font-size="9" font-family="JetBrains Mono">Diagramma P-V · Ciclo Brayton-Joule diretto (↻ orario)</text>
+    </svg>
+  </div>
+  <div class="formula-box">η_Brayton = 1 − 1/λ^((k−1)/k) &nbsp;&nbsp;con λ = p₂/p₁ (rapporto di compressione)</div>
+</div>
+
+<div class="section">
+  <div class="section-title">Ciclo Joule Inverso (ECS) — confronto col diretto</div>
+  <h3>Il Ciclo Bootstrap dell'ECS</h3>
+  <p>Nell'ECS il ciclo viene percorso <strong>in senso inverso</strong> (antiorario ↺): invece di produrre lavoro, <em>consuma</em> lavoro per trasferire calore dalla cabina verso l'esterno, ottenendo raffreddamento.</p>
+
+  <table class="comparison-table">
+    <thead><tr><th>Parametro</th><th style="color:var(--mec)">Ciclo Diretto (motore)</th><th style="color:var(--str)">Ciclo Inverso (ECS)</th></tr></thead>
+    <tbody>
+      <tr><td>Scopo</td><td>Produrre lavoro</td><td>Raffreddare la cabina</td></tr>
+      <tr><td>Senso P-V</td><td>Orario ↻ (L &gt; 0)</td><td>Antiorario ↺ (L &lt; 0)</td></tr>
+      <tr><td>Compressore</td><td>Assorbe lavoro dalla turbina</td><td>Azionato da turbina ACM</td></tr>
+      <tr><td>Turbina</td><td>Produce lavoro utile</td><td>Espande l'aria raffreddandola</td></tr>
+      <tr><td>Calore Q_s</td><td>Immesso (combustione)</td><td>Ceduto (scambiatore con Ram Air)</td></tr>
+      <tr><td>Calore Q_i</td><td>Ceduto (scarico)</td><td>Assorbito (dalla cabina da raffreddare)</td></tr>
+    </tbody>
+  </table>
+
+  <div class="svg-container">
+    <svg viewBox="0 0 480 260" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="axI" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#6b7280"/></marker>
+        <marker id="arrGr" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#10b981"/></marker>
+        <marker id="arrYe" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#f59e0b"/></marker>
+        <marker id="arrRe" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#ef4444"/></marker>
+        <marker id="arrBl" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#3b82f6"/></marker>
+      </defs>
+      <line x1="50" y1="230" x2="450" y2="230" stroke="#6b7280" stroke-width="1.5" marker-end="url(#axI)"/>
+      <line x1="50" y1="230" x2="50" y2="20" stroke="#6b7280" stroke-width="1.5" marker-end="url(#axI)"/>
+      <text x="455" y="234" fill="#6b7280" font-size="12" font-family="JetBrains Mono">V</text>
+      <text x="35" y="18" fill="#6b7280" font-size="12" font-family="JetBrains Mono">P</text>
+      <!-- Cycle fill -->
+      <rect x="90" y="55" width="280" height="160" fill="rgba(16,185,129,0.06)" stroke="none"/>
+      <!-- 1→2: compression up left -->
+      <line x1="90" y1="215" x2="90" y2="55" stroke="#f59e0b" stroke-width="2.5" marker-end="url(#arrYe)"/>
+      <text x="58" y="140" fill="#f59e0b" font-size="9" transform="rotate(-90,58,140)">1→2 Comp. adiab.</text>
+      <!-- 2→3: isobar top (heat out) -->
+      <line x1="90" y1="55" x2="370" y2="55" stroke="#ef4444" stroke-width="2.5" marker-end="url(#arrRe)"/>
+      <text x="225" y="45" fill="#ef4444" font-size="10" text-anchor="middle">2→3 Isobara (cede calore al Ram Air)</text>
+      <!-- 3→4: expansion down right -->
+      <line x1="370" y1="55" x2="370" y2="215" stroke="#3b82f6" stroke-width="2.5" marker-end="url(#arrBl)"/>
+      <text x="400" y="140" fill="#3b82f6" font-size="9" transform="rotate(90,400,140)">3→4 Esp. adiab.</text>
+      <!-- 4→1: isobar bottom (heat in from cabin) -->
+      <line x1="370" y1="215" x2="90" y2="215" stroke="#10b981" stroke-width="2.5" marker-end="url(#arrGr)"/>
+      <text x="225" y="232" fill="#10b981" font-size="10" text-anchor="middle">4→1 Isobara (assorbe calore dalla cabina)</text>
+      <!-- Points -->
+      <circle cx="90" cy="215" r="5" fill="#10b981"/><text x="72" y="213" fill="#e8eaf0" font-size="11" font-family="JetBrains Mono">1</text>
+      <circle cx="90" cy="55" r="5" fill="#f59e0b"/><text x="72" y="53" fill="#e8eaf0" font-size="11" font-family="JetBrains Mono">2</text>
+      <circle cx="370" cy="55" r="5" fill="#ef4444"/><text x="375" y="53" fill="#e8eaf0" font-size="11" font-family="JetBrains Mono">3</text>
+      <circle cx="370" cy="215" r="5" fill="#3b82f6"/><text x="375" y="213" fill="#e8eaf0" font-size="11" font-family="JetBrains Mono">4</text>
+      <!-- Sense -->
+      <text x="225" y="148" fill="rgba(16,185,129,0.7)" font-size="28" text-anchor="middle">↺</text>
+      <text x="225" y="168" fill="rgba(16,185,129,0.5)" font-size="9" font-family="JetBrains Mono" text-anchor="middle">antiorario = lavoro assorbito</text>
+      <text x="240" y="250" text-anchor="middle" fill="#6b7280" font-size="9" font-family="JetBrains Mono">Diagramma P-V · Ciclo Joule Inverso (ECS Bootstrap)</text>
+    </svg>
+  </div>
+
+  <h3 style="margin-top:1rem">Il Ciclo Bootstrap: variante ad alta efficienza</h3>
+  <p>Il <strong>Ciclo Bootstrap</strong> è la variante usata sull'A320. La turbina di espansione, invece di disperdere il lavoro prodotto, <em>aziona direttamente un compressore secondario</em> nel Pack, ottenendo temperature di uscita molto più basse (fino a −40 °C dalla turbina) senza penalizzare ulteriormente il motore.</p>
+  <div class="info-grid">
+    <div class="info-chip"><span class="val" style="color:var(--str)">A320</span><span class="lbl">usa ciclo Bootstrap</span></div>
+    <div class="info-chip"><span class="val" style="color:var(--mec)">2 Pack</span><span class="lbl">unità di condizionamento</span></div>
+    <div class="info-chip"><span class="val" style="color:var(--en)">&gt;300°C</span><span class="lbl">temp. Bleed Air ingresso</span></div>
+    <div class="info-chip"><span class="val" style="color:var(--it)">~−40°C</span><span class="lbl">uscita turbina ACM</span></div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-title">Esempio pratico</div>
+  <h3>Perché l'aria della cabina è fredda?</h3>
+  <p>Il Bleed Air a >300 °C entra nei Pack, attraversa il ciclo Bootstrap inverso e la turbina ACM espande adiabatica­mente l'aria: la temperatura crolla a ~−40 °C. Quest'aria fredda viene miscelata nella Mixing Unit con aria ricircolata per ottenere ~22 °C in cabina. L'intero sistema consuma lavoro motore (bleed) senza camera di combustione separata.</p>
+</div>
+`,
+
+/* ══════ STRUTTURA ══════ */
+str: `
+<div class="modal-header">
+  <span class="modal-icon">🔧</span>
+  <div>
+    <div class="modal-title" style="color:var(--str)">ECS — ATA 21</div>
+    <div class="modal-subtitle">Struttura del Mezzo Aereo · Environmental Control System</div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-title">Definizione e scopo</div>
+  <h3>Cos'è l'ECS</h3>
+  <p>L'<strong>Environmental Control System (ECS)</strong>, classificato ATA 21, è il sistema primario vitale che trasforma l'ambiente ostile dell'alta quota in una "bolla" abitabile. Garantisce a bordo:</p>
+  <div class="info-grid">
+    <div class="info-chip"><span class="val" style="color:var(--str)">≤8000ft</span><span class="lbl">Quota cabina max<br>PAX commerciali</span></div>
+    <div class="info-chip"><span class="val" style="color:var(--en)">18–24°C</span><span class="lbl">Temperatura cabina<br>target</span></div>
+    <div class="info-chip"><span class="val" style="color:var(--mec)">30–70%</span><span class="lbl">Umidità relativa<br>accettabile</span></div>
+    <div class="info-chip"><span class="val" style="color:var(--it)">7.46 psi</span><span class="lbl">ΔP differenziale<br>standard</span></div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-title">Workflow dell'aria — passo per passo</div>
+  <div class="step-flow">
+    <div class="step-item">
+      <div class="step-num" style="background:var(--mec-dim);color:var(--mec);border:1px solid rgba(245,158,11,0.3)">1</div>
+      <div class="step-body"><h4>Prelievo Bleed Air</h4><p>Aria spillata dal compressore del motore a >300 °C attraverso la <strong>Flow Control Valve (FCV)</strong>. La FCV si chiude automaticamente in caso di incendio, avviamento motore, ammaraggio o surriscaldamento (230–260 °C).</p></div>
+    </div>
+    <div class="step-item">
+      <div class="step-num" style="background:var(--en-dim);color:var(--en);border:1px solid rgba(59,130,246,0.3)">2</div>
+      <div class="step-body"><h4>Pre-cooling (Heat Exchangers)</h4><p>L'aria calda è raffreddata negli scambiatori <strong>PHX</strong> (primario) e <strong>SHX</strong> (secondario) usando la Ram Air — aria esterna che entra per effetto della velocità del velivolo.</p></div>
+    </div>
+    <div class="step-item">
+      <div class="step-num" style="background:var(--str-dim);color:var(--str);border:1px solid rgba(16,185,129,0.3)">3</div>
+      <div class="step-body"><h4>ACM — Air Cycle Machine (Bootstrap)</h4><p>Cuore del Pack: compressore Bootstrap → inter-cooler → turbina di espansione. La turbina raffredda l'aria adiabaticamente (fino a ~−30 °C uscita) e il lavoro prodotto aziona il compressore secondario.</p></div>
+    </div>
+    <div class="step-item">
+      <div class="step-num" style="background:var(--str-dim);color:var(--str);border:1px solid rgba(16,185,129,0.3)">4</div>
+      <div class="step-body"><h4>Water Separator</h4><p>Rimuove l'umidità condensata dall'aria fredda prima dell'immissione in cabina, controllando l'umidità relativa.</p></div>
+    </div>
+    <div class="step-item">
+      <div class="step-num" style="background:var(--str-dim);color:var(--str);border:1px solid rgba(16,185,129,0.3)">5</div>
+      <div class="step-body"><h4>Mixing Unit &amp; Distribuzione</h4><p>L'aria fredda fresca si miscela con l'aria ricircolata filtrata (filtri HEPA) e viene distribuita a cockpit e cabina attraverso le <strong>Trim Air Valve</strong> per la regolazione zonale della temperatura.</p></div>
+    </div>
+    <div class="step-item">
+      <div class="step-num" style="background:var(--muted);color:var(--bg);border:1px solid var(--muted)">6</div>
+      <div class="step-body"><h4>Outflow Valve</h4><p>L'aria esaurita esce dalla fusoliera attraverso la <strong>Outflow Valve</strong>, motorizzata e controllata dal Cabin Pressure Controller, che mantiene la pressione interna alla quota cabina target.</p></div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-title">Pressurizzazione</div>
+  <h3>Limiti fisiologici e controllo della pressione cabina</h3>
+  <p>La pressurizzazione è indispensabile perché la pressione atmosferica cala drasticamente con la quota:</p>
+  <div class="info-grid">
+    <div class="info-chip"><span class="val" style="color:var(--en)">1013 hPa</span><span class="lbl">Livello del mare<br>P₀ standard</span></div>
+    <div class="info-chip"><span class="val" style="color:var(--mec)">~473 hPa</span><span class="lbl">a 6500 m<br>ipossia grave</span></div>
+    <div class="info-chip"><span class="val" style="color:var(--it)">~337 hPa</span><span class="lbl">a 10000 m<br>quota crociera</span></div>
+    <div class="info-chip"><span class="val" style="color:var(--str)">~75 hPa</span><span class="lbl">a 19000 m<br>ebollismo</span></div>
+  </div>
+  <p>Il sistema mantiene la quota cabina ≤8.000 ft anche quando il velivolo vola a FL390 (≈12.000 m). Il <strong>Cabin Pressure Controller</strong> gestisce le Outflow Valve per controllare la velocità di variazione pressione: ≤500 ft/min in salita, ≤250 ft/min in discesa, così da evitare discomfort ai passeggeri.</p>
+</div>
+
+<div class="section">
+  <div class="section-title">Sicurezza — valvole di protezione</div>
+  <ul>
+    <li><strong>Safety/Relief Valve:</strong> si apre automaticamente per sovrapressione differenziale eccessiva (protegge la struttura).</li>
+    <li><strong>Anti-vacuum Valve:</strong> si apre se la pressione interna scende sotto quella esterna (errore di regolazione in discesa rapida).</li>
+    <li><strong>Sistemi O₂:</strong> le maschere cadono automaticamente se la quota cabina supera 14.000 ft; PBE/EPOS per l'equipaggio.</li>
+    <li><strong>Decompressione esplosiva:</strong> TUC (Time of Useful Consciousness) a 40.000 ft ≈ 15 secondi. L'ECS è il sistema che previene questo scenario.</li>
+  </ul>
+</div>
+`,
+
+/* ══════ ITALIANO ══════ */
+it: `
+<div class="modal-header">
+  <span class="modal-icon">✒️</span>
+  <div>
+    <div class="modal-title" style="color:var(--it)">D'Annunzio &amp; il Volo</div>
+    <div class="modal-subtitle">Italiano · Letteratura del primo Novecento</div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-title">Contesto storico-letterario</div>
+  <h3>Il primo Novecento tra tecnologia e spirito</h3>
+  <p>L'inizio del XX secolo vede nascere un'inedita alleanza tra <strong>letteratura, velocità e macchina</strong>. Il volo — appena conquistato dai fratelli Wright nel 1903 — diventa il simbolo per eccellenza del superamento dei limiti umani. Due correnti principali esprimono questa fascinazione:</p>
+  <ul>
+    <li><strong>Estetismo/Superomismo (D'Annunzio):</strong> la macchina come strumento dell'eroe che deve padroneggiare la tecnica per affermare la propria volontà di potenza.</li>
+    <li><strong>Futurismo (Marinetti):</strong> la velocità e la macchina come valori estetici assoluti, superiori all'umanità stessa.</li>
+  </ul>
+</div>
+
+<div class="section">
+  <div class="section-title">Gabriele D'Annunzio</div>
+  <h3>Il Vate e il Superuomo in volo</h3>
+  <p>Gabriele D'Annunzio (1863–1938), detto il "Vate", incarna la figura del <strong>Superuomo nietzschiano</strong> applicata all'azione eroica. Per lui il volo non è tecnica né sport: è un atto di <em>volontà di potenza</em> e dominio sulla natura.</p>
+
+  <div class="quote-block">
+    "Per D'Annunzio, il volo non è solo tecnica, ma l'alto eroismo del Superuomo che domina la materia. L'ECS è la tecnologia che lo rende possibile: crea artificialmente la vita a 10.000 metri di quota, permettendo all'uomo di restare «vivo» dove l'aria manca."
+    <cite>— dalla tesi multidisciplinare ECS &amp; Letteratura</cite>
+  </div>
+
+  <div class="step-flow">
+    <div class="step-item">
+      <div class="step-num" style="background:var(--it-dim);color:var(--it);border:1px solid rgba(239,68,68,0.3)">1</div>
+      <div class="step-body"><h4>Il Superuomo Nietzschiano</h4><p>D'Annunzio riprende da Nietzsche il concetto di Übermensch: l'uomo eccezionale che si pone al di là della morale comune, capace di creare nuovi valori. Nel contesto del volo, il pilota è colui che sfida la natura e la vince.</p></div>
+    </div>
+    <div class="step-item">
+      <div class="step-num" style="background:var(--it-dim);color:var(--it);border:1px solid rgba(239,68,68,0.3)">2</div>
+      <div class="step-body"><h4>Il Volo su Vienna (9 agosto 1918)</h4><p>D'Annunzio guida undici velivoli SVA da Venezia a Vienna e ritorno (~1.100 km) per lanciare volantini — nessuna bomba, solo un messaggio. Impresa militare e azione poetica: il velivolo diventa strumento della parola e dello spirito. Quota raggiunta: ~6.100 m.</p></div>
+    </div>
+    <div class="step-item">
+      <div class="step-num" style="background:var(--it-dim);color:var(--it);border:1px solid rgba(239,68,68,0.3)">3</div>
+      <div class="step-body"><h4>La Macchina come Estensione dell'Io</h4><p>Per D'Annunzio l'aeroplano è un prolungamento del corpo e dello spirito del pilota. L'ECS è la condizione invisibile che rende possibile questo eroismo: senza pressurizzazione e condizionamento, il "Superuomo" sviene per ipossia a 5.500 m.</p></div>
+    </div>
+    <div class="step-item">
+      <div class="step-num" style="background:var(--it-dim);color:var(--it);border:1px solid rgba(239,68,68,0.3)">4</div>
+      <div class="step-body"><h4>Opere chiave</h4><p><em>Forse che sì forse che no</em> (1910): romanzo in cui il protagonista Paolo Tarsis è un aviatore superomistico. <em>Le Laudi</em>: raccolta poetica in cui natura e gesta eroiche si fondono. L'aereo appare come la sintesi tra uomo e natura dominata.</p></div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-title">Il Futurismo</div>
+  <h3>Marinetti e il Culto della Velocità</h3>
+  <p>Il <strong>Manifesto del Futurismo</strong> (1909, Le Figaro) proclama che la macchina e la velocità sono più belle dell'arte classica. Punti chiave del Futurismo:</p>
+  <ul>
+    <li>La velocità è il valore estetico supremo: «un'automobile ruggente è più bella della Vittoria di Samotracia».</li>
+    <li>Esaltazione della guerra come "igiene del mondo", del dinamismo, del patriottismo.</li>
+    <li><strong>Aeropittura</strong> (anni '20–'30): il mondo visto dall'alto, dalla cabina. Tullio Crali, «Incuneandosi nell'abitato» (1939): aereo in picchiata su una città.</li>
+  </ul>
+
+  <table class="comparison-table">
+    <thead><tr><th>Aspetto</th><th style="color:var(--it)">D'Annunzio</th><th style="color:var(--mec)">Futurismo (Marinetti)</th></tr></thead>
+    <tbody>
+      <tr><td>Rapporto con la macchina</td><td>Strumento del Superuomo — la padroneggia</td><td>La macchina è il nuovo dio — fine in sé</td></tr>
+      <tr><td>Volo come</td><td>Atto eroico individuale, poetico</td><td>Simbolo di velocità e dinamismo collettivo</td></tr>
+      <tr><td>Passato/Natura</td><td>Da dominare con l'azione</td><td>Da rifiutare e distruggere (passatismo = morte)</td></tr>
+      <tr><td>Stile letterario</td><td>Elaborato, musicale, simbolista</td><td>Sintassi spezzata, parole in libertà</td></tr>
+      <tr><td>Punti in comune</td><td colspan="2">Esaltazione della macchina, velocità, dinamismo, coraggio e dell'aereo come sintesi dell'uomo moderno</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="section">
+  <div class="section-title">Collegamento multidisciplinare</div>
+  <h3>ECS: la "tecnologia invisibile" del volo eroico</h3>
+  <p>Il nodo concettuale della tesi: mentre D'Annunzio e i Futuristi celebravano il volo come gesta umana suprema, <strong>l'ECS è la tecnologia silenziosa che lo rende fisiologicamente possibile</strong>. Senza pressurizzazione e condizionamento, il pilota sviene per ipossia già a 5.500 m. Il "Superuomo" dipende in realtà da un sofisticato sistema termodinamico.</p>
+  <div class="info-grid">
+    <div class="info-chip"><span class="val" style="color:var(--it)">5500m</span><span class="lbl">quota → ipossia grave<br>senza ECS</span></div>
+    <div class="info-chip"><span class="val" style="color:var(--str)">6100m</span><span class="lbl">Vienna, quota<br>volo D'Annunzio</span></div>
+    <div class="info-chip"><span class="val" style="color:var(--mec)">SVA-5</span><span class="lbl">Velivolo del<br>Volo su Vienna</span></div>
+    <div class="info-chip"><span class="val" style="color:var(--en)">1918</span><span class="lbl">Anno dell'impresa<br>eroica</span></div>
+  </div>
+</div>
+`,
+
+/* ══════ INGLESE ══════ */
+en: `
+<div class="modal-header">
+  <span class="modal-icon">🌐</span>
+  <div>
+    <div class="modal-title" style="color:var(--en)">Technical English</div>
+    <div class="modal-subtitle">Aviation Systems · ECS · Principles of Flight</div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-title">ECS Technical Workflow</div>
+  <h3>System Description in English</h3>
+  <p>The <strong>Environmental Control System (ECS)</strong>, covered under ATA Chapter 21, maintains safe and comfortable environmental conditions inside the aircraft pressure vessel throughout all phases of flight.</p>
+
+  <div class="quote-block" style="border-left-color:var(--en);background:var(--en-dim);">
+    "The process starts with Engine Bleed Air, modulated by the Flow Control Valve (FCV). The air is cooled in Heat Exchangers using Ram Air and then processed in the ACM (Air Cycle Machine). A Water Separator removes moisture before the air reaches the Mixing Unit for distribution to the Cockpit and Cabin."
+    <cite style="color:var(--en)">— ECS System Description, ATA 21</cite>
+  </div>
+
+  <div class="step-flow">
+    <div class="step-item">
+      <div class="step-num" style="background:var(--en-dim);color:var(--en);border:1px solid rgba(59,130,246,0.3)">1</div>
+      <div class="step-body"><h4>Bleed Air Extraction</h4><p>Hot compressed air (&gt;300°C, ~5 bar) is bled from the engine compressor stage and regulated by the <strong>Bleed Valve</strong> and <strong>Pressure Regulating and Shutoff Valve (PRSOV)</strong>.</p></div>
+    </div>
+    <div class="step-item">
+      <div class="step-num" style="background:var(--en-dim);color:var(--en);border:1px solid rgba(59,130,246,0.3)">2</div>
+      <div class="step-body"><h4>Primary Heat Exchange</h4><p>Air passes through the <strong>Primary and Secondary Heat Exchangers</strong>, cooled by ram air. Temperature drops significantly before entering the pack.</p></div>
+    </div>
+    <div class="step-item">
+      <div class="step-num" style="background:var(--en-dim);color:var(--en);border:1px solid rgba(59,130,246,0.3)">3</div>
+      <div class="step-body"><h4>Air Cycle Machine (ACM)</h4><p>The <strong>Bootstrap ACM</strong> consists of a compressor, inter-cooler, and turbine on a single shaft. The turbine expands the air adiabatically, dramatically lowering temperature, while the work produced drives the secondary compressor.</p></div>
+    </div>
+    <div class="step-item">
+      <div class="step-num" style="background:var(--en-dim);color:var(--en);border:1px solid rgba(59,130,246,0.3)">4</div>
+      <div class="step-body"><h4>Conditioning &amp; Distribution</h4><p>A <strong>Water Separator</strong> removes condensation. Conditioned air enters the <strong>Mixing Unit</strong> where it blends with recirculated cabin air (filtered through HEPA filters) before distribution to Cockpit and Cabin zones.</p></div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-title">Principles of Flight</div>
+  <h3>The Four Forces</h3>
+  <p>Aircraft flight is governed by four aerodynamic forces acting simultaneously. For straight and level flight: Lift = Weight and Thrust = Drag.</p>
+  <div class="svg-container">
+    <svg viewBox="0 0 420 200" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="aL" markerWidth="7" markerHeight="7" refX="3.5" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#10b981"/></marker>
+        <marker id="aW" markerWidth="7" markerHeight="7" refX="3.5" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#ef4444"/></marker>
+        <marker id="aT" markerWidth="7" markerHeight="7" refX="3.5" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#f59e0b"/></marker>
+        <marker id="aD" markerWidth="7" markerHeight="7" refX="3.5" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#3b82f6"/></marker>
+      </defs>
+      <ellipse cx="210" cy="100" rx="60" ry="18" fill="#1a1f2e" stroke="#6b7280" stroke-width="1.5"/>
+      <path d="M 185 100 L 80 88 L 80 92 L 185 104 Z" fill="#161b2a" stroke="#6b7280" stroke-width="1"/>
+      <path d="M 235 100 L 340 88 L 340 92 L 235 104 Z" fill="#161b2a" stroke="#6b7280" stroke-width="1"/>
+      <path d="M 262 98 L 310 70 L 312 74 L 264 100 Z" fill="#161b2a" stroke="#6b7280" stroke-width="1"/>
+      <line x1="210" y1="80" x2="210" y2="20" stroke="#10b981" stroke-width="2.5" marker-end="url(#aL)"/>
+      <text x="218" y="40" fill="#10b981" font-size="10" font-weight="600">LIFT (L)</text>
+      <text x="218" y="52" fill="#6b7280" font-size="8.5" font-family="JetBrains Mono">portanza ↑</text>
+      <line x1="210" y1="120" x2="210" y2="178" stroke="#ef4444" stroke-width="2.5" marker-end="url(#aW)"/>
+      <text x="218" y="155" fill="#ef4444" font-size="10" font-weight="600">WEIGHT (W)</text>
+      <text x="218" y="167" fill="#6b7280" font-size="8.5" font-family="JetBrains Mono">peso ↓</text>
+      <line x1="148" y1="100" x2="50" y2="100" stroke="#f59e0b" stroke-width="2.5" marker-end="url(#aT)"/>
+      <text x="55" y="88" fill="#f59e0b" font-size="10" font-weight="600">THRUST (T)</text>
+      <text x="55" y="100" fill="#6b7280" font-size="8.5" font-family="JetBrains Mono">spinta ←</text>
+      <line x1="272" y1="100" x2="380" y2="100" stroke="#3b82f6" stroke-width="2.5" marker-end="url(#aD)"/>
+      <text x="295" y="88" fill="#3b82f6" font-size="10" font-weight="600">DRAG (D)</text>
+      <text x="295" y="100" fill="#6b7280" font-size="8.5" font-family="JetBrains Mono">resistenza →</text>
+      <text x="210" y="194" text-anchor="middle" fill="#6b7280" font-size="8.5" font-family="JetBrains Mono">Straight &amp; level: L = W  |  T = D</text>
+    </svg>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-title">Technical Vocabulary</div>
+  <h3>Key Aviation Terms — ECS &amp; Flight</h3>
+  <div class="vocab-grid">
+    <div class="vocab-item"><div class="term">Bleed Air</div><div class="def">Hot compressed air extracted from the engine compressor for pneumatic systems</div></div>
+    <div class="vocab-item"><div class="term">Hypoxia</div><div class="def">Deficiency of oxygen reaching body tissues; occurs above ~3,000 m without supplemental O₂</div></div>
+    <div class="vocab-item"><div class="term">Differential Pressure</div><div class="def">Pressure difference between cabin interior and outside atmosphere (7.46 psi standard)</div></div>
+    <div class="vocab-item"><div class="term">Cabin Altitude</div><div class="def">The equivalent altitude whose pressure equals current cabin pressure (≤8,000 ft for commercial aircraft)</div></div>
+    <div class="vocab-item"><div class="term">Outflow Valve</div><div class="def">Motorised valve regulating cabin pressure by controlling the rate of air release overboard</div></div>
+    <div class="vocab-item"><div class="term">Ram Air</div><div class="def">Outside air forced into the aircraft by forward motion — used to cool heat exchangers</div></div>
+    <div class="vocab-item"><div class="term">ACM</div><div class="def">Air Cycle Machine: turbine-compressor assembly that drives the bootstrap refrigeration cycle</div></div>
+    <div class="vocab-item"><div class="term">Ebullism</div><div class="def">Boiling of body fluids at very low pressures (above ~19,000 m) — lethal without pressurisation</div></div>
+    <div class="vocab-item"><div class="term">Pack</div><div class="def">Air conditioning unit containing heat exchangers, ACM and water separator; two packs on A320</div></div>
+    <div class="vocab-item"><div class="term">HEPA Filter</div><div class="def">High-Efficiency Particulate Air filter used on recirculated cabin air (99.97% particles ≥0.3 µm)</div></div>
+    <div class="vocab-item"><div class="term">Flow Control Valve</div><div class="def">Valve that modulates and shuts off the bleed air flow to the pack</div></div>
+    <div class="vocab-item"><div class="term">Mixing Unit</div><div class="def">Zone where fresh conditioned air blends with recirculated filtered air before distribution</div></div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-title">Safety Vocabulary</div>
+  <h3>Emergency &amp; Safety Conditions</h3>
+  <div class="info-grid">
+    <div class="info-chip"><span class="val" style="color:var(--en)">1013 hPa</span><span class="lbl">Sea Level Pressure<br>Normal conditions</span></div>
+    <div class="info-chip"><span class="val" style="color:var(--mec)">~473 hPa</span><span class="lbl">At 6,500 m<br>Serious hypoxia</span></div>
+    <div class="info-chip"><span class="val" style="color:var(--it)">~337 hPa</span><span class="lbl">At 10,000 m<br>Cruise altitude</span></div>
+    <div class="info-chip"><span class="val" style="color:var(--str)">≤8000ft</span><span class="lbl">Max cabin altitude<br>Commercial ops</span></div>
+  </div>
+  <ul style="margin-top:0.8rem">
+    <li><strong>Explosive Decompression:</strong> sudden loss of pressurisation; Time of Useful Consciousness (TUC) at 40,000 ft ≈ 15 seconds.</li>
+    <li><strong>Rapid Decompression:</strong> cabin pressure loss in 10–30 s; O₂ masks deploy automatically below 14,000 ft cabin altitude.</li>
+    <li><strong>Slow Decompression:</strong> gradual pressure loss — most dangerous for cognitive performance, may go undetected.</li>
+  </ul>
+</div>
+`
+  };
+  return contents[subject] || '<p>Contenuto non trovato.</p>';
+}
+</script>
+</body>
+</html>
